@@ -9,6 +9,7 @@ from engine import GUIDE,PERCENT,MULTIPLES,Assumptions,dcf,fmt,number,financial_
 from agent import PLAN,run,local_narrative
 st.set_page_config(page_title='AI Equity Research Analyst',layout='wide')
 st.markdown('''<style>.block-container{padding-top:2rem} [data-testid="stMetric"]{background:#101923;border:1px solid #263549;padding:15px;border-radius:8px}.kicker{color:#4bd8ca;letter-spacing:2px;font-size:12px}.hero{padding:18px;border:1px solid #263549;border-radius:10px;background:#10151e}</style><div class="hero"><div class="kicker">EQUITY RESEARCH / FUNDAMENTAL ANALYTICS / V1.1</div><h1>AI Equity Research Analyst</h1><p>Financial analysis · Valuation · Peer research · Steven Amet</p></div>''',unsafe_allow_html=True)
+st.markdown('<style>' + (Path(__file__).resolve().parent / '.streamlit' / 'report.css').read_text(encoding='utf-8') + '</style>', unsafe_allow_html=True)
 st.caption('Free research agent · rule-based by default · optional local Ollama only · no API keys')
 @st.cache_data(ttl=1800,show_spinner=False)
 def load(s):return fetch(s)
@@ -31,6 +32,7 @@ if st.session_state.get('show_guide'):
     left,right=st.columns([3,2])
     left.button('Return to research dashboard',key='close_guide',on_click=close_guide,use_container_width=True)
     right.button('Run Microsoft example',key='guide_msft',on_click=apply,args=(next(iter(PRESETS)),),use_container_width=True)
+    st.markdown('<span class="report-guide-marker" aria-hidden="true"></span>',unsafe_allow_html=True)
     st.markdown((Path(__file__).resolve().parent/'docs'/'HOW_TO_USE.md').read_text(encoding='utf-8'))
     st.caption('Returning preserves the research snapshot and ticker selections; valuation widgets may return to their defaults.')
     st.stop()

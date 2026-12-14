@@ -8,6 +8,10 @@ An institutional-style Streamlit research agent that retrieves public company in
 
 Not yet deployed. Suggested Streamlit Community Cloud subdomain: `equity-research-platform-sa` (subject to availability).
 
+## Compact report layout
+
+The shared report stylesheet uses 13px body text, 26px titles, 20px section headings, 16px subheadings, 24px metric values and compact spacing. The institutional dark theme remains the default. Browser Print / Save as PDF uses a light A4 print stylesheet for the current visible content; interactive data grids, charts, collapsed sections and inactive tabs are subject to browser rendering limits. This is a visual-only update; financial models and assumptions are unchanged.
+
 ## How to use the platform
 
 Click **How to use me** at the top of the dashboard to open the full learning guide. It explains each tab, the worked Microsoft example, the DCF assumptions, peer analysis, sector-specific examples and how to interpret the exported report.
