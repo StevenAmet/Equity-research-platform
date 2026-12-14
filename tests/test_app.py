@@ -15,3 +15,20 @@ def test_app_research(monkeypatch):
     next(b for b in a.button if b.label=='Microsoft | AI investment & cash generation').click().run(timeout=120)
     assert not a.exception and not a.error,[e.value for e in a.error]
     assert any('DCF' in m.label for m in a.metric)
+
+
+def test_guide_navigation():
+    a=AppTest.from_file(str(APP),default_timeout=120).run()
+    a.button(key='open_guide').click().run()
+    assert not a.exception and not a.error
+    assert any('How to use me — AI Equity Research Analyst' in x.value for x in a.markdown)
+    assert any('hypothetical teaching figures' in x.value for x in a.markdown)
+    a.button(key='close_guide').click().run()
+    assert not a.exception and a.button(key='open_guide') is not None
+
+def test_guide_preserves_ticker():
+    a=AppTest.from_file(str(APP),default_timeout=120).run()
+    a.selectbox(key='company').set_value('AAPL').run()
+    a.button(key='open_guide').click().run()
+    a.button(key='close_guide').click().run()
+    assert not a.exception and a.selectbox(key='company').value=='AAPL'

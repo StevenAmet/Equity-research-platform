@@ -8,6 +8,17 @@ An institutional-style Streamlit research agent that retrieves public company in
 
 Not yet deployed. Suggested Streamlit Community Cloud subdomain: `equity-research-platform-sa` (subject to availability).
 
+## How to use the platform
+
+Click **How to use me** at the top of the dashboard to open the full learning guide. It explains each tab, the worked Microsoft example, the DCF assumptions, peer analysis, sector-specific examples and how to interpret the exported report.
+
+- [Complete user guide](docs/HOW_TO_USE.md)
+- [Microsoft (MSFT): worked research example and calculated financial snapshot](examples/MSFT.md)
+
+### Microsoft example
+
+Choose **Microsoft | AI investment & cash generation** to automatically run Microsoft with Apple, Alphabet and Oracle as illustrative peers. The research question is whether growth and cash generation can sustain investment in AI and cloud infrastructure. Start with revenue growth, operating margin, ROE, operating cash flow and capex; then review valuation sensitivity and peer differences. For example, a hypothetical operating margin of 42% means $42 of operating profit per $100 of revenue, and cash conversion of 1.25x means operating cash flow exceeds positive net income by 25%. These teaching figures are not Microsoft's verified financial results. The separate report is generated using the same research engine and actual provider data when available.
+
 ## Agent workflow
 
 1. Select a company by ticker/name or choose a preset.
@@ -86,4 +97,7 @@ requirements.txt             Python dependencies
 .streamlit/config.toml       Institutional dark theme
 .github/workflows/tests.yml  Automated tests
 tests/                       Unit and application smoke tests
+docs/HOW_TO_USE.md           Shared in-app and GitHub learning guide
+examples/MSFT.md             Microsoft worked example and historical snapshot
+generate_msft.py             Reproducible example report generator
 ```

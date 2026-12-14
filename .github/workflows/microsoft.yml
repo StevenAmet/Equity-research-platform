@@ -1,0 +1,42 @@
+name: Generate Microsoft example report
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'generate_msft.py'
+      - 'engine.py'
+      - 'market_data.py'
+      - 'agent.py'
+      - 'requirements.txt'
+      - '.github/workflows/microsoft.yml'
+permissions:
+  contents: write
+concurrency:
+  group: msft-report-main
+  cancel-in-progress: true
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python generate_msft.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microsoft-research-report
+          path: examples/MSFT.md
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add examples/MSFT.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs: publish Microsoft equity research example"
+          git pull --rebase origin main
+          git push origin HEAD:main
