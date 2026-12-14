@@ -6,7 +6,7 @@ An institutional-style Streamlit research agent that retrieves public company in
 
 ## Live dashboard
 
-Not yet deployed. Suggested Streamlit Community Cloud subdomain: `equity-research-platform-sa` (subject to availability).
+**Live dashboard:** [https://equity-research-platform-sa.streamlit.app/](https://equity-research-platform-sa.streamlit.app/)
 
 ## Compact report layout
 
